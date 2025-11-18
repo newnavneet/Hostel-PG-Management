@@ -1,7 +1,7 @@
 package com.example.hostelhub.hostelhub.model;
 
 
-
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -17,6 +17,7 @@ public class Room {
 
     @ManyToOne
     @JoinColumn(name = "pg_id")
+    @JsonBackReference
     private PG pg;
 
     // Getters and Setters
