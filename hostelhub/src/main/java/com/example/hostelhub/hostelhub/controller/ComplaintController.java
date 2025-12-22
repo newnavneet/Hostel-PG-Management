@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
 @RestController
 @RequestMapping("/api/complaints")
 @CrossOrigin
@@ -24,19 +23,10 @@ public class ComplaintController {
     }
 
     @PostMapping
-    public ResponseEntity<?> addComplaint(@Valid @RequestBody Complaint complaint,
-                                          @RequestParam Long tenantId,
-                                          @RequestParam(required = false) Long staffId,
-                                          BindingResult br) {
-        if (br.hasErrors()) {
-            String errors = br.getFieldErrors().stream()
-                    .map(e -> e.getField() + ": " + e.getDefaultMessage())
-                    .collect(Collectors.joining(", "));
-            return ResponseEntity.badRequest().body(Map.of("errors", errors));
-        }
-
-        Complaint savedComplaint = complaintService.saveComplaint(complaint, tenantId, staffId);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedComplaint);
+    public ResponseEntity<Complaint> addComplaint(@Valid @RequestBody Complaint complaint,
+                                                  @RequestParam Long tenantId,
+                                                  @RequestParam(required = false) Long staffId) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(complaintService.saveComplaint(complaint, tenantId, staffId));
     }
 
     @GetMapping

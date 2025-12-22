@@ -1,8 +1,14 @@
 package com.example.hostelhub.hostelhub.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Tenant {
@@ -14,13 +20,45 @@ public class Tenant {
     private String name;
 
     @Email(message = "Email should be valid")
+    @Column(unique = true)
     private String email;
 
+    @NotBlank(message = "Phone is required")
+    @Column(unique = true)
     private String phone;
+
+    @NotNull(message = "Age is required")
+    private Integer age;
+
+    private boolean active = true;
 
     @ManyToOne
     @JoinColumn(name = "room_id")
+    @JsonBackReference(value = "room-tenants")
     private Room room;
+
+    @OneToMany(mappedBy = "tenant", cascade = CascadeType.ALL)
+    @JsonManagedReference(value = "tenant-complaints")
+    private List<Complaint> complaints = new ArrayList<>();
+
+    public Tenant() {
+
+    }
+    public Integer getAge() {
+        return age;
+    }
+
+    public void setAge(Integer age) {
+        this.age = age;
+    }
+
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
 
     // Getters and Setters
     public Long getId() { return id; }

@@ -13,13 +13,13 @@ public class PG {
     private Long id;
     @NotBlank(message = "name is required")
     private String name;
-    @NotBlank(message = "name is required")
+    @NotBlank(message = "Address is required")
     private String address;
     private String area;
     private String city;
 
     @OneToMany(mappedBy = "pg", cascade = CascadeType.ALL)
-    @JsonManagedReference
+    @JsonManagedReference(value = "pg-rooms")
     private List<Room> rooms;
 
     // Getters and Setters

@@ -12,11 +12,11 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
 @RestController
 @RequestMapping("/api/payments")
 @CrossOrigin
 public class PaymentController {
+
     private final PaymentService paymentService;
 
     public PaymentController(PaymentService paymentService) {
@@ -24,19 +24,9 @@ public class PaymentController {
     }
 
     @PostMapping
-    public ResponseEntity<?> addPayment(@Valid @RequestBody Payment payment,
-                                        @RequestParam Long tenantId,
-                                        BindingResult br) {
-        if (br.hasErrors()) {
-            String errors = br.getFieldErrors()
-                    .stream()
-                    .map(e -> e.getField() + ": " + e.getDefaultMessage())
-                    .collect(Collectors.joining(", "));
-            return ResponseEntity.badRequest().body(Map.of("errors", errors));
-        }
-
-        Payment savedPayment = paymentService.savePayment(payment, tenantId);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedPayment);
+    public ResponseEntity<Payment> addPayment(@Valid @RequestBody Payment payment,
+                                              @RequestParam Long tenantId) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(paymentService.savePayment(payment, tenantId));
     }
 
     @GetMapping

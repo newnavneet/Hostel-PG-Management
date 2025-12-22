@@ -17,11 +17,17 @@ public class TenantService {
         this.roomRepository = roomRepository;
     }
 
-    // Add tenant and assign to room
+
     public Tenant saveTenant(Tenant tenant, Long roomId) {
+
+
         Room room = roomRepository.findById(roomId)
-                .orElseThrow(() -> new RuntimeException("Room not found with id " + roomId));
+                .orElseThrow(() -> new RuntimeException("Room not found with id" + roomId));
+        if (tenant.getAge() < 18) {
+            throw new RuntimeException("Tenant must be at least 18 years old");
+        }
         tenant.setRoom(room);
+        room.setOccupied(true);
         return tenantRepository.save(tenant);
     }
 
@@ -29,12 +35,17 @@ public class TenantService {
         return tenantRepository.findAll();
     }
 
-    public Tenant getTenantById(Long id) {
+    public Tenant getById(Long id) {
         return tenantRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Tenant not found with id " + id));
+                .orElseThrow(() -> new RuntimeException("Tenant not found" + id));
     }
-
     public void deleteTenant(Long id) {
-        tenantRepository.deleteById(id);
+        Tenant tenant  = getById(id);
+        tenant.setActive(false); // soft delete
+        tenantRepository.save(tenant);
     }
 }
+
+
+
+

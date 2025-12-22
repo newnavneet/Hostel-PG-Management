@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/staff")
@@ -24,17 +23,9 @@ public class StaffController {
     }
 
     @PostMapping
-    public ResponseEntity<?> addStaff(@Valid @RequestBody Staff staff, BindingResult br) {
-        if (br.hasErrors()) {
-            String errors = br.getFieldErrors()
-                    .stream()
-                    .map(e -> e.getField() + ": " + e.getDefaultMessage())
-                    .collect(Collectors.joining(", "));
-            return ResponseEntity.badRequest().body(Map.of("errors", errors));
-        }
-
-        Staff savedStaff = staffService.saveStaff(staff);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedStaff);
+    public ResponseEntity<Staff> addStaff(@Valid @RequestBody Staff staff) {
+        // Hash password here if needed
+        return ResponseEntity.status(HttpStatus.CREATED).body(staffService.saveStaff(staff));
     }
 
     @GetMapping

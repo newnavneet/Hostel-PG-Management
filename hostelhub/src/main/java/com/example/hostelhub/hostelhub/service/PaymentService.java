@@ -6,6 +6,7 @@ import com.example.hostelhub.hostelhub.repository.PaymentRepository;
 import com.example.hostelhub.hostelhub.repository.TenantRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -23,6 +24,14 @@ public class PaymentService {
         Tenant tenant = tenantRepository.findById(tenantId)
                 .orElseThrow(() -> new RuntimeException("Tenant not found with id " + tenantId));
         payment.setTenant(tenant);
+
+        if (payment.getDescription().equalsIgnoreCase("rent")) {
+            LocalDate joinDate = LocalDate.now(); // replace with tenant join date if stored
+            int daysInMonth = joinDate.lengthOfMonth();
+            int remainingDays = daysInMonth - joinDate.getDayOfMonth() + 1;
+            double proratedAmount = (tenant.getRoom().getRent() / daysInMonth) * remainingDays;
+            payment.setAmount(proratedAmount);
+        }
         return paymentRepository.save(payment);
     }
 

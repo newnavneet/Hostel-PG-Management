@@ -1,6 +1,7 @@
 package com.example.hostelhub.hostelhub.model;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
@@ -13,7 +14,7 @@ public class Payment {
     private Long id;
 
     @NotNull(message = "Amount is required")
-    private double amount;
+    private Double amount;
 
     @NotNull(message = "Payment date is required")
     private LocalDate date;
@@ -22,7 +23,12 @@ public class Payment {
 
     @ManyToOne
     @JoinColumn(name = "tenant_id")
+    @JsonBackReference
     private Tenant tenant;
+
+    public Payment(){
+
+    }
 
     // Getters and Setters
     public Long getId() { return id; }

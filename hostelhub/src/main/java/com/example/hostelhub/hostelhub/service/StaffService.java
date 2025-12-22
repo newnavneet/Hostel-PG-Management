@@ -10,6 +10,7 @@ import java.util.List;
 public class StaffService {
 
     private final StaffRepository staffRepository;
+    //private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public StaffService(StaffRepository staffRepository) {
         this.staffRepository = staffRepository;
@@ -30,5 +31,15 @@ public class StaffService {
 
     public void deleteStaff(Long id) {
         staffRepository.deleteById(id);
-    }
+
+//    }
+//    public Staff login(String email, String rawPassword) {
+//        Staff staff = staffRepository.findByEmail(email)
+//                .orElseThrow(() -> new RuntimeException("Invalid email"));
+//        if (!passwordEncoder.matches(rawPassword, staff.getPassword())) {
+//            throw new RuntimeException("Invalid password");
+//        }
+//        return staff;
+//    }
+}
 }

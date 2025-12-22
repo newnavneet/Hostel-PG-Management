@@ -2,58 +2,50 @@ package com.example.hostelhub.hostelhub.controller;
 
 import com.example.hostelhub.hostelhub.model.Room;
 import com.example.hostelhub.hostelhub.service.RoomService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/rooms")
 @CrossOrigin
 public class RoomController {
+
     private final RoomService roomService;
 
     public RoomController(RoomService roomService) {
         this.roomService = roomService;
     }
 
-    // Create room and attach to a PG -> /api/rooms?pgId=1
     @PostMapping
     public ResponseEntity<Room> addRoom(@RequestBody Room room,
                                         @RequestParam(required = false) Long pgId) {
-        Room saved;
-        if (pgId != null) {
-            saved = roomService.saveRoomWithPg(room, pgId);
-        } else {
-            saved = roomService.saveRoom(room);
-        }
-        return ResponseEntity.status(201).body(saved);
+        Room saved = pgId != null ? roomService.saveRoomWithPg(room, pgId)
+                : roomService.saveRoom(room);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-    // Get all rooms
     @GetMapping
     public ResponseEntity<List<Room>> getAllRooms() {
         return ResponseEntity.ok(roomService.getAllRooms());
     }
 
-    // Get single room by id
     @GetMapping("/{id}")
     public ResponseEntity<Room> getRoomById(@PathVariable Long id) {
-        Room room = roomService.getRoomById(id);
-        return ResponseEntity.ok(room);
+        return ResponseEntity.ok(roomService.getRoomById(id));
     }
 
-    // Update room
     @PutMapping("/{id}")
     public ResponseEntity<Room> updateRoom(@PathVariable Long id, @RequestBody Room room) {
-        Room updated = roomService.updateRoom(id, room);
-        return ResponseEntity.ok(updated);
+        return ResponseEntity.ok(roomService.updateRoom(id, room));
     }
 
-    // Delete room
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteRoom(@PathVariable Long id) {
         roomService.deleteRoom(id);
-        return ResponseEntity.ok().body("Room deleted");
+        return ResponseEntity.ok(Map.of("message", "Room deleted successfully"));
     }
 }

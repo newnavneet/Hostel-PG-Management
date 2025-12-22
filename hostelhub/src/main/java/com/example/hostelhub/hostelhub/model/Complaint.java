@@ -1,5 +1,7 @@
 package com.example.hostelhub.hostelhub.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDate;
@@ -23,11 +25,19 @@ public class Complaint {
 
     @ManyToOne
     @JoinColumn(name = "tenant_id")
+    @JsonBackReference(value = "tenant-complaints")
     private Tenant tenant;
 
     @ManyToOne
     @JoinColumn(name = "staff_id")
+    @JsonBackReference(value = "staff-complaints")
     private Staff staff; // optional: staff assigned
+
+    public Complaint() {
+
+    }
+
+
 
     // Getters and Setters
     public Long getId() { return id; }
